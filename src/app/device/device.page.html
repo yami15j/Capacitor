@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>NOTIFICACIONES</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="activarNotificaciones()">
+    Activar Notificaciones
+  </ion-button>
+
+  <p *ngIf="mensaje" style="margin-top: 16px;">
+    {{ mensaje }}
+  </p>
+</ion-content>

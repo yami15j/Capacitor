@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
+import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
+import { GeolocationService } from '../services/geolocation.service';
 
 @Component({
   selector: 'app-home',
-  templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  standalone: true,
+  imports: [CommonModule, IonicModule],
+  templateUrl: './home.page.html',
 })
 export class HomePage {
-  constructor() {}
+  latitude: number | null = null;
+  longitude: number | null = null;
+
+  constructor(private geoService: GeolocationService) {}
+
+  async obtenerUbicacion() {
+    const position = await this.geoService.obtenerUbicacion();
+    this.latitude = position.coords.latitude;
+    this.longitude = position.coords.longitude;
+  }
 }
